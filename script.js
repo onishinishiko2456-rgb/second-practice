@@ -5,9 +5,11 @@ let trueY=0;
 let currentX =0;
 let currentY=0;
 
-targets.addEventListener("pointermove", (e)=>{
-    trueX = e.clientX;
-    trueY = e.clientY + 20;
+targets.forEach(function(target){
+    target.addEventListener("pointermove", (e)=>{
+        trueX = e.clientX;
+        trueY = e.clientY + 20;
+    });
 });
 
 function animate() {
@@ -20,10 +22,14 @@ function animate() {
 
 animate();
 
-targets.addEventListener("mouseenter", ()=>{
-    surprise.classList.toggle(".shadow");
+targets.forEach(function(target){
+    target.addEventListener("mouseenter", ()=>{
+        surprise.classList.toggle("shadow");
+    });
 });
 
-targets.addEventListener("mouseleave", ()=>{
-    surprise.classList.toggle(".shadow");
+targets.forEach(function(target){
+    target.addEventListener("mouseleave", ()=>{
+        surprise.classList.toggle("shadow");
+    });
 });
